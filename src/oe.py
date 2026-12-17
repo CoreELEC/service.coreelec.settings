@@ -457,11 +457,16 @@ def set_config_ini(var, val="\'\'"):
     xbmcvfs.configini().set(var, val)
 
 def set_dtbxml_default(node=''):
+    global dtb_tree, dtb_root
     if node == '':
         subprocess.call("/usr/lib/coreelec/dtb-xml -m", shell=True)
         return 0
     else:
+        dtb_tree = None
+        dtb_root = None
         tree, root = open_dtbxml_xml(dtbxml_default)
+        dtb_tree = None
+        dtb_root = None
         if tree == None or root == None:
             return -1
         node = root.findall("./%s" % node)
@@ -473,7 +478,6 @@ def set_dtbxml_default(node=''):
         root.append(node[0])
         subprocess.call("mount -o remount,rw /flash", shell=True)
         tree.write(dtbxml, encoding='utf-8', xml_declaration=True)
-        global dtb_tree, dtb_root
         dtb_tree = None
         dtb_root = None
         subprocess.call("mount -o remount,ro /flash", shell=True)
@@ -535,6 +539,9 @@ def get_dtbxml_value(var, retry='yes'):
     return status
 
 def set_dtbxml_value(var, value, retry='yes'):
+    global dtb_tree, dtb_root
+    dtb_tree = None
+    dtb_root = None
     tree, root = open_dtbxml_xml(dtbxml)
     if tree == None or root == None:
         return
@@ -547,7 +554,6 @@ def set_dtbxml_value(var, value, retry='yes'):
     node[0].set('status', value)
     subprocess.call("mount -o remount,rw /flash", shell=True)
     tree.write(dtbxml, encoding='utf-8', xml_declaration=True)
-    global dtb_tree, dtb_root
     dtb_tree = None
     dtb_root = None
     subprocess.call("mount -o remount,ro /flash", shell=True)
