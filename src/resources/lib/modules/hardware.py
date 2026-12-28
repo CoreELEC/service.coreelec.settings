@@ -729,12 +729,9 @@ class hardware:
 
                 if not (self.injection_done() or self.check_compatibility()):
                     self.struct['dtb_settings']['settings']['wol']['hidden'] = 'true'
-                else:
-                    if 'hidden' in self.struct['dtb_settings']['settings']['wol']:
-                        del self.struct['dtb_settings']['settings']['wol']['hidden']
-                    if not any("0.0:00" in s for s in os.listdir('/sys/bus/mdio_bus/drivers/RTL8211F Gigabit Ethernet')):
-                        self.struct['dtb_settings']['settings']['wol']['hidden'] = 'true'
-                        self.struct['dtb_settings']['settings']['wol']['value'] = 'off'
+                elif not any("0.0:00" in s for s in os.listdir('/sys/bus/mdio_bus/drivers/RTL8211F Gigabit Ethernet')):
+                    self.struct['dtb_settings']['settings']['wol']['hidden'] = 'true'
+                    self.struct['dtb_settings']['settings']['wol']['value'] = 'off'
 
                 if not (self.injection_done() or self.check_compatibility()):
                     self.struct['power']['settings']['usbpower']['hidden'] = 'true'
